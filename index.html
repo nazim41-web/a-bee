@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bee in flight</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky-top:#8fd3ff; --sky-bot:#e9f8ff; --sun:#ffe27a; --glow:rgba(255,214,90,.6);
+  --cloud:rgba(255,255,255,.95); --hill1:#8ccf7a; --hill2:#5fb35a; --stem:#3f8f48;
+  --text:#1d3b4f; --wing:rgba(255,255,255,.7); --wing-edge:rgba(120,170,210,.75);
+  --honey:#ffc928; --ink:#2b1d0e; --smile:#ffd8a8;
+  --span:calc(100vw - 150px);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --sky-top:#141a45; --sky-bot:#5a4a8c; --sun:#f2eed8; --glow:rgba(240,235,200,.35);
+    --cloud:rgba(255,255,255,.12); --hill1:#2d5a45; --hill2:#1f4535; --stem:#2f6b49;
+    --text:#f0eefc; --wing:rgba(255,255,255,.55); --wing-edge:rgba(200,210,255,.6);
+  }
+}
+:root[data-theme="dark"]{
+  --sky-top:#141a45; --sky-bot:#5a4a8c; --sun:#f2eed8; --glow:rgba(240,235,200,.35);
+  --cloud:rgba(255,255,255,.12); --hill1:#2d5a45; --hill2:#1f4535; --stem:#2f6b49;
+  --text:#f0eefc; --wing:rgba(255,255,255,.55); --wing-edge:rgba(200,210,255,.6);
+}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px);background:linear-gradient(var(--sky-top) 50%,var(--hill2) 50%)}
+body{height:100%;margin:0;overflow:hidden;background:var(--sky-bot);font-family:"Fredoka",ui-rounded,"Segoe UI",system-ui,sans-serif;color:var(--text)}
+
+.stage{position:relative;height:100%;overflow:hidden;background:linear-gradient(var(--sky-top),var(--sky-bot))}
+.title{position:absolute;z-index:5;top:0;left:0;padding:20px 22px;max-width:60ch}
+.title h1{margin:0;font-size:clamp(1.7rem,5vw,2.6rem);font-weight:600;line-height:1.1}
+.title p{margin:6px 0 0;font-size:1rem;font-weight:500;opacity:.8}
+
+.sun{position:absolute;top:9vh;right:9vw;width:84px;height:84px;border-radius:50%;background:var(--sun);box-shadow:0 0 70px 20px var(--glow)}
+.cloud{position:absolute;left:-220px;width:130px;height:38px;border-radius:40px;background:var(--cloud);animation:drift 80s linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;border-radius:50%;background:inherit}
+.cloud::before{width:56px;height:56px;left:18px;top:-26px}
+.cloud::after{width:42px;height:42px;left:68px;top:-18px}
+.c1{top:20vh}
+.c2{top:34vh;transform:scale(.7);animation-duration:110s;animation-delay:-50s}
+.c3{top:13vh;transform:scale(.5);animation-duration:140s;animation-delay:-100s}
+@keyframes drift{to{translate:calc(100vw + 440px) 0}}
+
+.hill{position:absolute;left:-10%;width:120%;border-radius:50% 50% 0 0/100% 100% 0 0}
+.h1{bottom:0;height:30vh;background:var(--hill1)}
+.h2{bottom:-4vh;height:20vh;left:-30%;width:130%;background:var(--hill2)}
+
+.flower{position:absolute;bottom:0;left:var(--x);width:4px;height:var(--h);background:var(--stem);border-radius:2px;transform-origin:50% 100%;animation:sway 4s ease-in-out var(--d) infinite alternate}
+.flower::before{content:"";position:absolute;left:3px;top:55%;width:22px;height:11px;background:var(--stem);border-radius:0 100% 0 100%;transform:rotate(-20deg)}
+.flower::after{content:"";position:absolute;left:-15px;top:-17px;width:34px;height:34px;border-radius:50%;
+  background:radial-gradient(circle,#7a4a12 0 24%,transparent 25%),repeating-conic-gradient(var(--petal) 0 22.5deg,transparent 22.5deg 45deg)}
+@keyframes sway{from{rotate:-4deg}to{rotate:4deg}}
+
+.flyer{position:absolute;left:0;top:0;width:130px;height:90px;animation:fly 24s ease-in-out infinite;z-index:4}
+.bee{position:relative;width:100%;height:100%;animation:bob .5s ease-in-out infinite alternate}
+@keyframes bob{to{translate:0 -7px}}
+@keyframes fly{
+  0%{transform:translate(0,40vh) rotate(0) scaleX(1)}
+  15%{transform:translate(calc(var(--span)*.2),24vh) rotate(-8deg) scaleX(1)}
+  30%{transform:translate(calc(var(--span)*.45),44vh) rotate(8deg) scaleX(1)}
+  45%{transform:translate(calc(var(--span)*.78),26vh) rotate(-8deg) scaleX(1)}
+  53%{transform:translate(var(--span),36vh) rotate(0) scaleX(1)}
+  58%{transform:translate(calc(var(--span)*.96),38vh) rotate(0) scaleX(-1)}
+  72%{transform:translate(calc(var(--span)*.68),48vh) rotate(8deg) scaleX(-1)}
+  86%{transform:translate(calc(var(--span)*.3),26vh) rotate(-8deg) scaleX(-1)}
+  95%{transform:translate(calc(var(--span)*.02),40vh) rotate(0) scaleX(-1)}
+  100%{transform:translate(0,40vh) rotate(0) scaleX(1)}
+}
+
+.bee i{position:absolute;display:block}
+.wing{top:-24px;width:46px;height:64px;border-radius:50% 50% 45% 45%/70% 70% 30% 30%;background:var(--wing);border:2px solid var(--wing-edge);box-sizing:border-box;transform-origin:50% 100%;animation:flap .09s linear infinite alternate}
+.w1{left:34px;--a:-40deg;--b:-6deg}
+.w2{left:54px;--a:8deg;--b:42deg;animation-delay:-.045s}
+@keyframes flap{from{transform:rotate(var(--a))}to{transform:rotate(var(--b))}}
+.leg{top:80px;width:3px;height:14px;background:var(--ink);border-radius:2px}
+.l1{left:38px;rotate:8deg}.l2{left:54px}.l3{left:70px;rotate:-8deg}
+.body{left:10px;top:30px;width:90px;height:56px;border-radius:50%;
+  background:linear-gradient(90deg,var(--honey) 0 22%,var(--ink) 22% 40%,var(--honey) 40% 60%,var(--ink) 60% 78%,var(--honey) 78%)}
+.sting{left:-6px;top:53px;width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-right:16px solid var(--ink)}
+.head{left:84px;top:38px;width:42px;height:42px;border-radius:50%;background:var(--ink)}
+.eye{left:22px;top:11px;width:13px;height:13px;border-radius:50%;background:#fff}
+.eye::after{content:"";position:absolute;right:1px;bottom:2px;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.smile{left:20px;top:25px;width:15px;height:7px;border-bottom:3px solid var(--smile);border-radius:0 0 15px 15px}
+.ant{top:18px;width:3px;height:22px;background:var(--ink);border-radius:2px;transform-origin:50% 100%}
+.ant::after{content:"";position:absolute;left:-2px;top:-5px;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.a1{left:98px;rotate:8deg}.a2{left:110px;rotate:30deg}
+
+@media (prefers-reduced-motion:reduce){
+  .flyer{animation:none;left:calc(50% - 65px);top:36vh}
+  .bee,.cloud,.flower{animation:none}
+  .wing{animation-duration:.8s}
+}
+</style>
+</head>
+<body>
+<main class="stage">
+  <header class="title">
+    <h1>Bee in flight</h1>
+    <p>Pure HTML and CSS, no JavaScript.</p>
+  </header>
+
+  <div class="sun"></div>
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="cloud c3"></div>
+
+  <div class="hill h1"></div>
+  <div class="hill h2"></div>
+
+  <i class="flower" style="--x:7%;--h:110px;--petal:#ff7aa8;--d:-1s"></i>
+  <i class="flower" style="--x:22%;--h:80px;--petal:#ffffff;--d:-2.5s"></i>
+  <i class="flower" style="--x:41%;--h:125px;--petal:#c58bff;--d:-.5s"></i>
+  <i class="flower" style="--x:58%;--h:90px;--petal:#ff8a4c;--d:-3s"></i>
+  <i class="flower" style="--x:76%;--h:115px;--petal:#ff5d7a;--d:-1.8s"></i>
+  <i class="flower" style="--x:91%;--h:85px;--petal:#ffe34d;--d:-2.2s"></i>
+
+  <div class="flyer" aria-label="A bee flying across a meadow" role="img">
+    <div class="bee">
+      <i class="wing w1"></i><i class="wing w2"></i>
+      <i class="leg l1"></i><i class="leg l2"></i><i class="leg l3"></i>
+      <i class="sting"></i>
+      <i class="body"></i>
+      <i class="ant a1"></i><i class="ant a2"></i>
+      <i class="head"><i class="eye"></i><i class="smile"></i></i>
+    </div>
+  </div>
+</main>
+</body>
+</html>
